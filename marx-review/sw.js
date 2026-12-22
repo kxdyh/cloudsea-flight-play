@@ -1,0 +1,5 @@
+const CACHE='marx-iphone-offline-v1';
+const ASSETS=['./','./index.html','./mobile.css','./banks.js','./mobile.js','./icon.png','./icon-180.png','./icon-192.png','./icon-512.png','./manifest.webmanifest','./install.js'];
+self.addEventListener('install',e=>e.waitUntil((async()=>{const c=await caches.open(CACHE);await c.addAll(ASSETS);await self.skipWaiting()})()));
+self.addEventListener('activate',e=>e.waitUntil((async()=>{for(const k of await caches.keys())if(k.startsWith('marx-iphone-offline-')&&k!==CACHE)await caches.delete(k);await self.clients.claim()})()));
+self.addEventListener('fetch',e=>{const r=e.request;if(r.method!=='GET'||new URL(r.url).origin!==self.location.origin)return;const u=new URL(r.url);if(!u.pathname.startsWith(new URL(self.registration.scope).pathname))return;e.respondWith((async()=>{const c=await caches.open(CACHE);if(r.mode==='navigate'){const shell=await c.match('./index.html');if(shell)return shell;return fetch(r)}const hit=await c.match(r,{ignoreSearch:true});return hit||fetch(r)})())});

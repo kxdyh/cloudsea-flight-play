@@ -1,0 +1,1 @@
+(()=>{const el=document.getElementById('offline-indicator');function done(){el.textContent='离线题库已就绪';setTimeout(()=>el.classList.add('ready'),2200)}if(!('serviceWorker' in navigator)){el.textContent='此浏览器不支持离线缓存';return}navigator.serviceWorker.register('./sw.js',{scope:'./'}).then(()=>navigator.serviceWorker.ready).then(done).catch(()=>{el.textContent='离线缓存未完成，请联网刷新一次'});})();
